@@ -775,5 +775,14 @@ footer.site-footer a { color: var(--accent); }
   });
 })();
 </script>
+<script>
+// アフィリエイト広告（A8・楽天）のクリックをGA4に記録（どのページ・どの広告がクリックされたか）
+document.addEventListener('click', function (e) {
+  var a = e.target.closest ? e.target.closest('a[href*="px.a8.net"], a[href*="a.r10.to"]') : null;
+  if (!a || typeof gtag !== 'function') return;
+  var m = a.href.match(/a8mat=([^&]+)/);
+  gtag('event', 'pr_click', { ad_id: m ? decodeURIComponent(m[1]) : a.href.replace(/^https?:\/\//, ''), ad_text: a.textContent.trim().slice(0, 80) });
+});
+</script>
 </body>
 </html>
