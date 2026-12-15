@@ -801,6 +801,8 @@ document.addEventListener('click', function (e) {
       el.innerHTML = r.weight + 'gなら定形郵便物の<strong>' + yen(c.price) + '</strong>がいちばん安くなります（厚さ1cm以内の封筒の場合）。1cmを超える物や長3封筒に入らない物は定形外になるので、A4の宅配袋に入れて<strong>厚さ3cm以内</strong>に収めると、定形外（規格内）の安い料金で送れます。';
     } else if (c.label === '定形外郵便物（規格内）') {
       el.innerHTML = r.weight + 'gなら定形外（規格内）の<strong>' + yen(c.price) + '</strong>がいちばん安くなります。条件は<strong>厚さ3cm以内</strong>。厚みが出ると規格外の高い料金になるので、薄い宅配袋とプチプチで平らに梱包するのがコツです。';
+    } else if (c.label.indexOf('レターパック') === 0) {
+      el.innerHTML = r.weight + 'gなら' + c.label + 'の<strong>' + yen(c.price) + '</strong>がいちばん安くなります（専用封筒に入れて送ります。ライトは厚さ3cm以内）。割れ物や角のある物は、プチプチで包んでから入れると配送中の破損を防げます。';
     } else {
       el.innerHTML = r.weight + 'gなら' + c.label + 'の<strong>' + yen(c.price) + '</strong>がいちばん安くなります。重さのある物は、宅配袋やプチプチでしっかり梱包しておくと、配送中の破損を防げます。';
     }
